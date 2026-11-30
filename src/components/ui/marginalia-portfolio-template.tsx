@@ -775,7 +775,7 @@ const CSS = `
 .mgn-cover{display:grid;place-items:center;overflow:hidden;padding-top:60px;touch-action:pan-y}
 .mgn-canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:3}
 .mgn-cover-in{position:relative;display:flex;flex-direction:column;align-items:center}
-.mgn-title{display:flex;white-space:nowrap;font-size:clamp(78px,21.5cqi,370px);color:var(--fg);margin:0;position:relative;z-index:1}
+.mgn-title{display:flex;white-space:nowrap;font-size:clamp(50px,16cqi,340px);color:var(--fg);margin:0;position:relative;z-index:1;max-width:100%}
 .mgn-l{position:relative;display:inline-block;will-change:transform}
 .mgn-lc{display:inline-block;overflow:hidden;padding:.08em .015em .16em;margin:-.08em -.015em -.16em}
 .mgn-li{display:inline-block}
@@ -785,14 +785,18 @@ const CSS = `
 .mgn-star{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
 .mgn-star svg{position:absolute;left:-14px;top:-14px;width:28px;height:28px;overflow:visible}
 .mgn-star path{fill:var(--mgn-pen);stroke:none}
-.mgn-sig{position:absolute;right:-1%;top:-.55em;transform:rotate(-7deg);font-size:clamp(30px,4.4cqi,72px);white-space:nowrap;cursor:default;z-index:2}
+.mgn-sig{position:absolute;right:clamp(-.2em, 0.5cqi, 0em);top:-.55em;transform:rotate(-7deg);font-size:clamp(24px,3.8cqi,64px);white-space:nowrap;cursor:default;z-index:2}
 .mgn-sig-arrow{position:absolute;right:calc(100% - .55em);top:.5em;width:2.3em;height:auto;aspect-ratio:150/110;stroke-width:2.1}
-.mgn-pill-wrap{position:relative;margin-top:clamp(8px,1.2cqi,18px);align-self:flex-end;margin-right:6%}
-.mgn-pill{position:relative;display:inline-block;padding:.32em 1.1em .36em;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(12px,1.35cqi,19px);font-weight:400;letter-spacing:.02em;color:var(--fg)}
-.mgn-cover-meta{position:absolute;left:clamp(18px,5.2cqi,92px);right:clamp(18px,5.2cqi,92px);bottom:clamp(20px,3cqi,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.mgn-pill-wrap{position:relative;margin-top:clamp(12px,1.8cqi,26px);align-self:center;max-width:92%}
+.mgn-pill{position:relative;display:inline-block;padding:.32em 1.1em .36em;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(11px,1.1cqi,16px);font-weight:400;letter-spacing:.02em;color:var(--fg);text-align:center;word-break:break-word}
+.mgn-cover-meta{position:absolute;left:clamp(18px,4.5cqi,80px);right:clamp(18px,4.5cqi,80px);bottom:clamp(16px,3cqi,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:clamp(11px,1cqi,13px);letter-spacing:.06em;color:var(--muted);pointer-events:none}
+.mgn-cover-meta>*{pointer-events:auto}
 .mgn-hint{display:flex;align-items:center;gap:6px;font-family:var(--mgn-hand);font-size:22px;letter-spacing:0;color:var(--mgn-pen)}
 .mgn-hint svg{width:22px;height:40px;animation:mgn-bob 2.2s ease-in-out infinite}
 @keyframes mgn-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+@media (min-width: 861px){
+  .mgn-cover-meta{padding-right: 200px;}
+}
 
 /* hello */
 .mgn-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6cqi,110px);align-items:center;max-width:1500px;margin:0 auto}
@@ -949,8 +953,8 @@ const CSS = `
 @container (max-width:860px){
   .mgn-two,.mgn-edu,.mgn-skills-top,.mgn-skills-low,.mgn-case,.mgn-thanks{grid-template-columns:minmax(0,1fr)}
   .mgn-case-wrap[data-flip=true] .mgn-case-copy{order:0}
-  .mgn-books{justify-self:start;width:min(80%,320px)}
-  .mgn-letter{justify-self:start}
+  .mgn-books{justify-self:start;width:min(80%,320px);margin-top:24px}
+  .mgn-letter{justify-self:start;margin-top:20px}
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%}
   .mgn-row{flex-wrap:wrap;align-content:center;gap:34px 18px}
@@ -961,8 +965,23 @@ const CSS = `
   .mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgn-fact:nth-child(n){transform:none}
   .mgn-fact:nth-child(even){transform:translateY(26px)}
+  .mgn-trio{margin-top:28px;max-width:480px}
+  .mgn-cover-meta{
+    position:relative;
+    bottom:auto;
+    left:auto;
+    right:auto;
+    margin-top:clamp(28px,5cqi,56px);
+    margin-bottom:14px;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    text-align:center;
+  }
+  .mgn-hint{order:-1;margin-bottom:4px}
 }
 @container (max-width:520px){
+  .mgn-sheet{padding:70px 16px 48px}
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
   .mgn-bar>:first-child{display:none}
   .mgn-bar>:nth-child(2){justify-self:start}
@@ -975,6 +994,10 @@ const CSS = `
   .mgn-card-tag{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
   .mgn-qr-wrap{grid-template-columns:minmax(0,1fr)}
+  .mgn-trait{font-size:clamp(12px,3.2cqi,15px)}
+  .mgn-facts{padding-bottom:20px}
+  .mgn-fact-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .mgn-foot{flex-direction:column;text-align:center;gap:12px;padding-bottom:76px}
 }
 @media (prefers-reduced-motion:reduce){
   .mgn-deal{height:auto}
@@ -1622,7 +1645,7 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
           {location} — {year}
         </span>
         <span className="mgn-hint" aria-hidden="true">
-          scroll
+          deslize
           <svg viewBox="0 0 22 40" className="mgn-ink">
             <path d="M11 2c-6 6 6 10 0 16s6 10 0 18" />
             <path d="M5 31l6 7 6-7" />

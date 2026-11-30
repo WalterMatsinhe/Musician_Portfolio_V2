@@ -7,18 +7,18 @@ export default function App() {
   return (
     <>
       {/* Botão Flutuante de Vídeo da Banda */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
         <button
           onClick={() => setVideoOpen(true)}
-          className="group flex items-center gap-3 px-5 py-3 rounded-full bg-amber-600 hover:bg-amber-500 text-white shadow-xl shadow-amber-950/30 transition-all duration-300 hover:scale-105 active:scale-95 border border-amber-400/40 cursor-pointer"
+          className="group flex items-center gap-2 sm:gap-3 px-3.5 py-2 sm:px-5 sm:py-3 rounded-full bg-amber-600 hover:bg-amber-500 text-white shadow-xl shadow-amber-950/30 transition-all duration-300 hover:scale-105 active:scale-95 border border-amber-400/40 cursor-pointer"
           title="Assistir a Zoco Dimande ao Vivo com a Banda"
         >
-          <span className="relative flex h-3 w-3">
+          <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-200 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-white"></span>
           </span>
-          <span className="font-medium text-sm tracking-wide">
-            ▶ Ver Vídeo ao Vivo da Banda
+          <span className="font-medium text-xs sm:text-sm tracking-wide">
+            ▶ Ver Vídeo ao Vivo
           </span>
         </button>
       </div>
