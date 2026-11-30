@@ -323,12 +323,12 @@ export default function App() {
           },
           {
             label: "Instagram",
-            href: "https://www.instagram.com/explore/tags/zocodimande/",
+            href: "https://www.instagram.com/zoco1976/",
             icon: "instagram",
           },
           {
             label: "Facebook",
-            href: "https://www.facebook.com/search/top?q=Zoco%20Dimande",
+            href: "https://www.facebook.com/zoco.dimande.2025",
             icon: "facebook",
           },
         ]}
