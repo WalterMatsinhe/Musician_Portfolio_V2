@@ -855,16 +855,73 @@ const CSS = `
 .mgn-deal-stage{position:sticky;top:0;height:var(--mgn-h);min-height:560px;display:flex;flex-direction:column;padding:clamp(70px,7.5cqi,120px) clamp(18px,5.2cqi,92px) clamp(30px,4cqi,60px);overflow:hidden}
 .mgn-deal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .mgn-deal-note{position:relative;font-size:clamp(20px,2.1cqi,30px);max-width:12em;text-align:right;transform:rotate(-3deg);margin-top:.6em}
-.mgn-row{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4cqi,40px);flex-wrap:nowrap;min-height:0}
-.mgn-card{position:relative;flex:none;width:clamp(78px,14.2cqi,210px);display:flex;flex-direction:column;align-items:center;will-change:transform}
-.mgn-card>button{display:block;width:100%;border-radius:16%/7.4%;transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
-.mgn-card>button:hover,.mgn-card>button:focus-visible{transform:translateY(-12px) scale(1.04)}
+.mgn-row{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(16px,2.6cqi,44px);flex-wrap:nowrap;min-height:0}
+.mgn-card{position:relative;flex:none;width:clamp(130px,19.5cqi,260px);display:flex;flex-direction:column;align-items:center;will-change:transform}
+.mgn-card>button{display:block;width:100%;border:0;background:transparent;padding:0;cursor:pointer;border-radius:6px;transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
+.mgn-card>button:hover,.mgn-card>button:focus-visible{transform:translateY(-10px) scale(1.03)}
 .mgn-card-label{margin-top:clamp(12px,1.4cqi,20px);font-size:clamp(17px,1.9cqi,27px);white-space:nowrap}
 .mgn-card-tag{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) rotate(-4deg);font-size:clamp(15px,1.6cqi,23px);white-space:nowrap;display:flex;flex-direction:column;align-items:center}
 .mgn-card-tag svg{width:24px;height:30px}
 .mgn-card:nth-child(even) .mgn-card-tag{transform:translateX(-50%) rotate(4deg)}
 
-/* phone */
+/* cd mockup components */
+.mgn-cd-unit{position:relative;width:100%;aspect-ratio:1.15/1;display:flex;align-items:center;justify-content:flex-start;perspective:1000px;isolation:isolate}
+.mgn-cd-case{position:relative;width:86%;aspect-ratio:1/1;border-radius:6px;background:#0d0e11;box-shadow:0 24px 48px -12px rgba(0,0,0,.65),0 10px 20px -8px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.16) inset,0 1.5px 2px rgba(255,255,255,.4) inset;overflow:hidden;z-index:2;display:flex;transform-style:preserve-3d;transition:transform .4s ease,box-shadow .4s ease}
+.mgn-cd-spine{width:11%;height:100%;background:linear-gradient(90deg,#18191d 0%,#2c2d35 40%,#151619 80%,#33343c 100%);border-right:1px solid rgba(255,255,255,.15);box-shadow:inset 1px 0 0 rgba(255,255,255,.2),inset -1px 0 2px rgba(0,0,0,.5);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.mgn-cd-spine-text{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mgn-body);font-size:7px;letter-spacing:.2em;color:rgba(255,255,255,.7);text-transform:uppercase;white-space:nowrap;font-weight:600}
+.mgn-cd-spine-ridges{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0px,transparent 5px,rgba(255,255,255,.07) 5px,rgba(255,255,255,.07) 7px);pointer-events:none}
+.mgn-cd-booklet{position:relative;flex:1;height:100%;background:#111;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.mgn-cd-gradient{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.4) 65%,rgba(0,0,0,.88) 100%);z-index:1}
+.mgn-cd-overlay{position:relative;z-index:2;height:100%;padding:7% 6% 6%;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.mgn-cd-artist{font-family:var(--mgn-body);font-size:clamp(8px,1cqi,11px);letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.mgn-cd-genre{font-size:clamp(7px,.9cqi,10px);color:rgba(255,255,255,.72);margin-top:2px;letter-spacing:.06em}
+.mgn-cd-title{font-family:var(--mgn-display);font-size:clamp(14px,2cqi,24px);line-height:1.05;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9);margin-top:3px}
+.mgn-cd-cue{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);font-size:clamp(8px,.88cqi,10px);font-weight:600;width:fit-content;color:#fff}
+.mgn-cd-sheen{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 24%,transparent 40%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.18) 100%);pointer-events:none;z-index:4}
+.mgn-cd-tab-top,.mgn-cd-tab-bottom{position:absolute;right:0;width:5px;height:12px;border-radius:3px 0 0 3px;background:rgba(255,255,255,.25);backdrop-filter:blur(3px);box-shadow:inset 1px 0 1px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.3);z-index:5}
+.mgn-cd-tab-top{top:22%}
+.mgn-cd-tab-bottom{bottom:22%}
+
+.mgn-cd-disc{position:absolute;right:0;top:50%;width:80%;aspect-ratio:1/1;border-radius:50%;transform:translateY(-50%) translateX(0%);transition:transform .65s cubic-bezier(.2,.9,.2,1.15),filter .3s ease;z-index:1;box-shadow:0 14px 34px -6px rgba(0,0,0,.55);pointer-events:none;overflow:hidden}
+.mgn-card:hover .mgn-cd-disc,.mgn-card button:focus-visible .mgn-cd-disc,.mgn-cd-unit:hover .mgn-cd-disc{transform:translateY(-50%) translateX(44%) rotate(180deg);filter:brightness(1.08)}
+
+.mgn-cd-standalone{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;box-shadow:0 24px 50px -10px rgba(0,0,0,.65);overflow:hidden}
+.mgn-disc-face{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f4f5f8 0%,#dbdee4 22%,#b5b9c4 45%,#e1e3e9 70%,#9ba0aa 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),inset 0 0 0 2px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mgn-disc-iridescent{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 35deg at 50% 50%,rgba(255,255,255,.15) 0deg,rgba(255,45,140,.45) 35deg,rgba(255,175,20,.42) 65deg,rgba(255,240,60,.45) 90deg,rgba(0,240,160,.45) 125deg,rgba(0,195,255,.48) 160deg,rgba(165,80,255,.42) 195deg,rgba(255,255,255,.12) 225deg,rgba(255,45,140,.42) 265deg,rgba(0,220,255,.45) 310deg,rgba(255,255,255,.15) 360deg);mix-blend-mode:color-dodge;opacity:.85;pointer-events:none}
+.mgn-disc-grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0px,transparent 2px,rgba(0,0,0,.035) 2.5px,transparent 3px);pointer-events:none}
+.mgn-disc-shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.1) 25%,transparent 45%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.4) 100%);pointer-events:none}
+.mgn-disc-rim{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.45);pointer-events:none}
+.mgn-disc-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mgn-disc-mirror-ring{position:absolute;width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.7) 0%,rgba(210,215,225,.9) 60%,rgba(160,165,175,.9) 100%);box-shadow:0 0 0 1px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center}
+.mgn-disc-clear-hub{position:absolute;width:72%;height:72%;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(2px);box-shadow:0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 1.5px rgba(0,0,0,.25),inset 0 0 4px rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center}
+.mgn-disc-hole{width:46%;height:46%;border-radius:50%;background:#141518;box-shadow:inset 0 2px 4px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.65),0 0 0 2px rgba(0,0,0,.3)}
+
+.mgn-cd-spinning{animation:mgn-cd-spin 7s linear infinite}
+.mgn-card:hover .mgn-cd-spinning,.mgn-cd-unit:hover .mgn-cd-spinning{animation-duration:2.5s}
+@keyframes mgn-cd-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* cd tray back */
+.mgn-cd-trayback{position:relative;width:100%;aspect-ratio:1.15/1;border-radius:6px;background:#101115;box-shadow:0 24px 48px -12px rgba(0,0,0,.65),0 10px 20px -8px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.16) inset,0 1.5px 2px rgba(255,255,255,.4) inset;overflow:hidden;display:flex;color:#fff}
+.mgn-tray-spine-l,.mgn-tray-spine-r{width:9%;height:100%;background:linear-gradient(90deg,#18191d 0%,#2c2d35 50%,#151619 100%);border-right:1px solid rgba(255,255,255,.15);box-shadow:inset 1px 0 0 rgba(255,255,255,.2);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.mgn-tray-spine-r{border-right:none;border-left:1px solid rgba(255,255,255,.15)}
+.mgn-tray-spine-l span,.mgn-tray-spine-r span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px;letter-spacing:.22em;color:rgba(255,255,255,.7);text-transform:uppercase;white-space:nowrap;font-weight:600}
+.mgn-tray-inlay{position:relative;flex:1;height:100%;background:#0d0e12;overflow:hidden;display:flex}
+.mgn-tray-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.22;filter:grayscale(1) contrast(1.2)}
+.mgn-tray-veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(13,14,18,.7) 0%,rgba(13,14,18,.96) 100%)}
+.mgn-tray-content{position:relative;z-index:2;width:100%;height:100%;padding:6% 5% 5%;display:flex;flex-direction:column;justify-content:space-between}
+.mgn-tray-header{border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:4px}
+.mgn-tray-artist{font-size:9px;letter-spacing:.22em;color:rgba(255,255,255,.75);font-weight:700}
+.mgn-tray-album{font-family:var(--mgn-display);font-size:clamp(14px,1.9cqi,22px);color:#fff;margin-top:2px}
+.mgn-tray-tracklist{display:flex;flex-direction:column;gap:3px;margin:4px 0}
+.mgn-tray-track{display:flex;align-items:center;justify-content:space-between;font-size:clamp(8px,1cqi,11px);color:rgba(255,255,255,.7);padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.mgn-tray-track.active{color:#fff;font-weight:600}
+.mgn-track-num{width:18px;color:rgba(255,255,255,.45);font-size:9px}
+.mgn-track-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgn-track-time{font-family:monospace;font-size:9px;color:rgba(255,255,255,.5)}
+.mgn-tray-credits{font-size:clamp(7px,.85cqi,9px);color:rgba(255,255,255,.55);line-height:1.3;letter-spacing:.02em}
+.mgn-tray-footer{display:flex;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* phone legacy support */
 .mgn-phone{position:relative;width:100%;aspect-ratio:9/19.5;container-type:inline-size}
 .mgn-phone-body{position:absolute;inset:0;border-radius:15cqw;background:#121214;padding:3.4cqw;box-shadow:0 0 0 .7cqw #3a3a3f inset,0 40px 70px -30px rgba(0,0,0,.55),0 14px 24px -14px rgba(0,0,0,.4)}
 .mgn-screen{position:relative;width:100%;height:100%;border-radius:12cqw;overflow:hidden;background:#f7f6f3;color:#18181a;font-family:var(--mgn-body);font-weight:400;line-height:1.2;isolation:isolate}
@@ -897,14 +954,14 @@ const CSS = `
 .mgn-visit{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(22px,2.6cqi,36px);font-family:var(--mgn-hand);font-size:clamp(20px,2cqi,28px);color:var(--mgn-pen)}
 .mgn-visit svg{width:34px;height:16px;transition:transform .3s}
 .mgn-visit:hover svg{transform:translateX(6px)}
-.mgn-trio{position:relative;width:100%;max-width:620px;aspect-ratio:1/1.08;margin:0 auto;perspective:1400px}
+.mgn-trio{position:relative;width:100%;max-width:760px;aspect-ratio:1.35/1;margin:0 auto;perspective:1400px}
 .mgn-trio-p{position:absolute}
-.mgn-trio-p[data-slot="0"]{left:3%;top:13%;width:35%;z-index:1}
-.mgn-trio-p[data-slot="1"]{left:31%;top:2%;width:38%;z-index:3}
-.mgn-trio-p[data-slot="2"]{right:3%;top:16%;width:35%;z-index:2}
+.mgn-trio-p[data-slot="0"]{left:1%;top:10%;width:44%;z-index:1}
+.mgn-trio-p[data-slot="1"]{left:28%;top:0%;width:48%;z-index:3}
+.mgn-trio-p[data-slot="2"]{right:1%;top:12%;width:44%;z-index:2}
 .mgn-tilt{transform-style:preserve-3d;will-change:transform}
-.mgn-trio-p[data-slot="0"] .mgn-tilt{transform:rotate(-7deg)}
-.mgn-trio-p[data-slot="2"] .mgn-tilt{transform:rotate(6deg)}
+.mgn-trio-p[data-slot="0"] .mgn-tilt{transform:rotate(-8deg)}
+.mgn-trio-p[data-slot="2"] .mgn-tilt{transform:rotate(8deg)}
 .mgn-case-note{position:absolute;z-index:4;font-size:clamp(19px,1.9cqi,27px);max-width:9em;line-height:1.05}
 .mgn-case-note svg{display:block;width:60px;height:46px}
 .mgn-case-wrap .mgn-case-note{left:-2%;bottom:2%;transform:rotate(-5deg)}
@@ -958,14 +1015,14 @@ const CSS = `
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%}
   .mgn-row{flex-wrap:wrap;align-content:center;gap:34px 18px}
-  .mgn-card{width:clamp(76px,25cqi,170px)}
+  .mgn-card{width:clamp(120px,38cqi,220px)}
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
   .mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgn-fact:nth-child(n){transform:none}
   .mgn-fact:nth-child(even){transform:translateY(26px)}
-  .mgn-trio{margin-top:28px;max-width:480px}
+  .mgn-trio{margin-top:28px;max-width:540px;aspect-ratio:1.25/1}
   .mgn-cover-meta{
     position:relative;
     bottom:auto;
@@ -988,8 +1045,12 @@ const CSS = `
   .mgn-bar-name{display:none}
   .mgn-skill-list{columns:1}
   .mgn-index ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
-  .mgn-card{width:23cqi}
-  .mgn-row{gap:22px 12px}
+  .mgn-card{width:clamp(120px,44cqi,180px)}
+  .mgn-row{gap:20px 10px}
+  .mgn-trio{margin-top:20px;max-width:340px;aspect-ratio:1.2/1}
+  .mgn-trio-p[data-slot="0"]{left:0%;top:14%;width:48%}
+  .mgn-trio-p[data-slot="1"]{left:24%;top:2%;width:54%}
+  .mgn-trio-p[data-slot="2"]{right:0%;top:16%;width:48%}
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
@@ -1467,15 +1528,217 @@ function Screen({ kind, p, shift }: { kind: MgnScreen; p: MgnProject; shift: num
   )
 }
 
-function Phone({ p, kind, shift = 0 }: { p: MgnProject; kind: MgnScreen; shift?: number }) {
+function CompactDiscLogo({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <div className="mgn-phone" role="img" aria-label={p.name + " — " + kind + " screen"}>
-      <div className="mgn-phone-body">
-        <Screen kind={kind} p={p} shift={shift} />
-        <span className="mgn-island" />
+    <svg viewBox="0 0 100 62" className={className} style={{ width: "3.2em", height: "auto", display: "inline-block", flexShrink: 0, ...style }} fill="currentColor">
+      <path d="M12 6h76c4 0 7 3 7 7v36c0 4-3 7-7 7H12c-4 0-7-3-7-7V13c0-4 3-7 7-7zm0 2.2c-2.6 0-4.8 2.2-4.8 4.8v36c0 2.6 2.2 4.8 4.8 4.8h76c2.6 0 4.8-2.2 4.8-4.8V13c0-2.6-2.2-4.8-4.8-4.8H12z" opacity="0.85" />
+      <text x="50" y="19" textAnchor="middle" fontSize="8" fontWeight="bold" letterSpacing="0.8" fill="currentColor">COMPACT</text>
+      <text x="50" y="38" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="21" fontWeight="900" letterSpacing="0.5" fill="currentColor">disc</text>
+      <line x1="12" y1="44" x2="88" y2="44" stroke="currentColor" strokeWidth="1.2" />
+      <text x="50" y="52" textAnchor="middle" fontSize="6.2" fontWeight="bold" letterSpacing="0.9" fill="currentColor">DIGITAL AUDIO</text>
+    </svg>
+  )
+}
+
+function BarcodeSVG({ style }: { style?: React.CSSProperties }) {
+  return (
+    <svg viewBox="0 0 120 40" style={{ width: "4.8em", height: "auto", display: "inline-block", flexShrink: 0, ...style }} fill="currentColor">
+      <rect x="2" y="2" width="2" height="28" />
+      <rect x="6" y="2" width="1" height="28" />
+      <rect x="9" y="2" width="3" height="28" />
+      <rect x="14" y="2" width="1.5" height="28" />
+      <rect x="17" y="2" width="2" height="28" />
+      <rect x="21" y="2" width="3" height="28" />
+      <rect x="26" y="2" width="1" height="28" />
+      <rect x="29" y="2" width="2" height="28" />
+      <rect x="33" y="2" width="1" height="28" />
+      <rect x="36" y="2" width="3" height="28" />
+      <rect x="41" y="2" width="1.5" height="28" />
+      <rect x="44" y="2" width="2.5" height="28" />
+      <rect x="48" y="2" width="1" height="28" />
+      <rect x="52" y="2" width="2" height="28" />
+      <rect x="56" y="2" width="3" height="28" />
+      <rect x="61" y="2" width="1.5" height="28" />
+      <rect x="64" y="2" width="2" height="28" />
+      <rect x="68" y="2" width="1" height="28" />
+      <rect x="71" y="2" width="3.5" height="28" />
+      <rect x="76" y="2" width="1" height="28" />
+      <rect x="80" y="2" width="2" height="28" />
+      <rect x="84" y="2" width="1.5" height="28" />
+      <rect x="87" y="2" width="3" height="28" />
+      <rect x="92" y="2" width="1" height="28" />
+      <rect x="95" y="2" width="2.5" height="28" />
+      <rect x="100" y="2" width="1" height="28" />
+      <rect x="103" y="2" width="3" height="28" />
+      <rect x="108" y="2" width="2" height="28" />
+      <rect x="112" y="2" width="1" height="28" />
+      <rect x="115" y="2" width="2" height="28" />
+      <text x="60" y="38" textAnchor="middle" fontSize="6.5" letterSpacing="2" fontFamily="monospace" fill="currentColor">6 00928 40261 4</text>
+    </svg>
+  )
+}
+
+function CDDiscFace({ p, spinning = false }: { p: MgnProject; spinning?: boolean }) {
+  const shortName = p.name.length > 18 ? p.name.slice(0, 16) + "…" : p.name
+  return (
+    <div className={"mgn-disc-face" + (spinning ? " mgn-cd-spinning" : "")}>
+      <div className="mgn-disc-iridescent" />
+      <div className="mgn-disc-grooves" />
+      <div className="mgn-disc-shine" />
+      <div className="mgn-disc-rim" />
+      
+      <svg viewBox="0 0 200 200" className="mgn-disc-labels" aria-hidden="true">
+        <path id={`curve-top-${p.name.replace(/[^a-zA-Z0-9]/g, "")}`} d="M 30 100 A 70 70 0 0 1 170 100" fill="none" />
+        <path id={`curve-bot-${p.name.replace(/[^a-zA-Z0-9]/g, "")}`} d="M 170 100 A 70 70 0 0 1 30 100" fill="none" />
+        <text fontSize="7" fontWeight="bold" letterSpacing="2.2" fill="rgba(255,255,255,0.78)">
+          <textPath href={`#curve-top-${p.name.replace(/[^a-zA-Z0-9]/g, "")}`} startOffset="50%" textAnchor="middle">
+            ZOCO DIMANDE • MAPUTO
+          </textPath>
+        </text>
+        <text fontSize="5.5" fontWeight="600" letterSpacing="1.6" fill="rgba(255,255,255,0.58)">
+          <textPath href={`#curve-bot-${p.name.replace(/[^a-zA-Z0-9]/g, "")}`} startOffset="50%" textAnchor="middle">
+            COMPACT DISC • STEREO • 2026
+          </textPath>
+        </text>
+        <text x="100" y="65" textAnchor="middle" fontSize="8" fontWeight="800" fill="rgba(255,255,255,0.85)" letterSpacing="0.4">
+          {shortName}
+        </text>
+      </svg>
+
+      <div className="mgn-disc-mirror-ring">
+        <div className="mgn-disc-clear-hub">
+          <div className="mgn-disc-hole" />
+        </div>
       </div>
     </div>
   )
+}
+
+function CDJewelCase({ p }: { p: MgnProject }) {
+  const artwork = photo(p.images[0] || "", 600)
+  return (
+    <div className="mgn-cd-case" role="img" aria-label={"Álbum CD — " + p.name}>
+      <div className="mgn-cd-spine">
+        <div className="mgn-cd-spine-ridges" />
+        <div className="mgn-cd-spine-text">
+          ZOCO DIMANDE • {p.name}
+        </div>
+      </div>
+
+      <div className="mgn-cd-booklet">
+        <Pic src={artwork} alt={p.name} />
+        <div className="mgn-cd-gradient" />
+        
+        <div className="mgn-cd-overlay">
+          <div>
+            <div className="mgn-cd-artist">Zoco Dimande</div>
+            <div className="mgn-cd-genre">{p.kind || "Jazz Moçambicano"}</div>
+          </div>
+          <div>
+            <div className="mgn-cd-title">{p.name}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 8 }}>
+              <div className="mgn-cd-cue">
+                <span>▶</span>
+                <span>{p.tagline ? p.tagline.split(/[.,]/)[0] : "Ouvir"}</span>
+              </div>
+              <CompactDiscLogo style={{ color: "rgba(255,255,255,0.85)" }} />
+            </div>
+          </div>
+        </div>
+
+        <div className="mgn-cd-tab-top" />
+        <div className="mgn-cd-tab-bottom" />
+      </div>
+
+      <div className="mgn-cd-sheen" />
+    </div>
+  )
+}
+
+function CDUnit({ p, index }: { p: MgnProject; index: number }) {
+  return (
+    <div className="mgn-cd-unit">
+      <CDJewelCase p={p} />
+      <div className="mgn-cd-disc">
+        <CDDiscFace p={p} spinning />
+      </div>
+    </div>
+  )
+}
+
+function CDDiscStandalone({ p }: { p: MgnProject }) {
+  return (
+    <div className="mgn-cd-standalone" role="img" aria-label={"Disco Compacto — " + p.name}>
+      <CDDiscFace p={p} spinning />
+    </div>
+  )
+}
+
+function CDTrayBack({ p }: { p: MgnProject }) {
+  const bg = photo(p.images[1] || p.images[0] || "", 600)
+  return (
+    <div className="mgn-cd-trayback" role="img" aria-label={"Encarte Traseiro — " + p.name}>
+      <div className="mgn-tray-spine-l">
+        <span>ZOCO DIMANDE</span>
+      </div>
+
+      <div className="mgn-tray-inlay">
+        <div className="mgn-tray-bg">
+          <Pic src={bg} alt="" />
+          <div className="mgn-tray-veil" />
+        </div>
+
+        <div className="mgn-tray-content">
+          <div className="mgn-tray-header">
+            <div className="mgn-tray-artist">ZOCO DIMANDE</div>
+            <div className="mgn-tray-album">{p.name}</div>
+          </div>
+
+          <div className="mgn-tray-tracklist">
+            <div className="mgn-tray-track active">
+              <span className="mgn-track-num">01.</span>
+              <span className="mgn-track-name">{p.name} (Original)</span>
+              <span className="mgn-track-time">05:24</span>
+            </div>
+            <div className="mgn-tray-track">
+              <span className="mgn-track-num">02.</span>
+              <span className="mgn-track-name">Marrabenta Jazz Mood</span>
+              <span className="mgn-track-time">04:18</span>
+            </div>
+            <div className="mgn-tray-track">
+              <span className="mgn-track-num">03.</span>
+              <span className="mgn-track-name">Solos de Inhambane</span>
+              <span className="mgn-track-time">06:02</span>
+            </div>
+            <div className="mgn-tray-track">
+              <span className="mgn-track-num">04.</span>
+              <span className="mgn-track-name">Maputo Jam Session</span>
+              <span className="mgn-track-time">04:45</span>
+            </div>
+          </div>
+
+          <div className="mgn-tray-credits">
+            Guitarra & Arranjos: Zoco Dimande • Gravado em Maputo
+          </div>
+
+          <div className="mgn-tray-footer">
+            <CompactDiscLogo style={{ color: "rgba(255,255,255,0.7)", width: "2.4em" }} />
+            <BarcodeSVG style={{ color: "rgba(255,255,255,0.85)" }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="mgn-tray-spine-r">
+        <span>ZD-2026-CD • STEREO</span>
+      </div>
+
+      <div className="mgn-cd-sheen" />
+    </div>
+  )
+}
+
+function Phone({ p, kind, shift = 0 }: { p: MgnProject; kind?: MgnScreen; shift?: number }) {
+  return <CDUnit p={p} index={shift} />
 }
 
 function TiltPhone({ slot, p, kind }: { slot: number; p: MgnProject; kind: MgnScreen }) {
@@ -1493,7 +1756,13 @@ function TiltPhone({ slot, p, kind }: { slot: number; p: MgnProject; kind: MgnSc
   return (
     <div className="mgn-trio-p" data-slot={slot} data-depth={[0.7, 1, 0.4][slot]}>
       <div className="mgn-tilt" ref={inner} onPointerMove={move} onPointerLeave={leave}>
-        <Phone p={p} kind={kind} shift={slot} />
+        {slot === 1 ? (
+          <CDJewelCase p={p} />
+        ) : slot === 0 ? (
+          <CDDiscStandalone p={p} />
+        ) : (
+          <CDTrayBack p={p} />
+        )}
       </div>
     </div>
   )
@@ -1881,8 +2150,8 @@ function Deal({ info, projects, note, onOpen, heading }: { info: SheetInfo; proj
                   </svg>
                 </span>
               )}
-              <button onClick={() => onOpen(i)} aria-label={"Open the " + p.name + " case study"}>
-                <Phone p={p} kind="cover" />
+              <button onClick={() => onOpen(i)} aria-label={"Ver detalhes de " + p.name}>
+                <CDUnit p={p} index={i} />
               </button>
               <span className="mgn-card-label mgn-hand">
                 <span className="mgn-card-write">
